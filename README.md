@@ -145,3 +145,23 @@ The `NippyJar` and `Compact` encoding formats and their implementations are desi
 
 [book]: https://reth.rs/
 [tg-url]: https://t.me/paradigm_reth
+
+
+## my-fork
+
+```
+#####----------------#####
+git remote add base https://github.com/base/reth.git
+git fetch --depth=1 base base/releases/v2.8.1
+git switch -c fix_base_rel_v2.8.1 base/releases/v2.8.1
+#
+#...
+git apply 1.diff -vvvvv
+#...
+#git diff base/releases/v2.8.1 > 1.diff
+#...
+#sudo .github/scripts/install_llvm_ubuntu.sh
+make build
+#...
+git push --set-upstream origin fix_base_rel_v2.8.1
+```
