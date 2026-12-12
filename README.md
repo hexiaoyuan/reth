@@ -153,7 +153,7 @@ The `NippyJar` and `Compact` encoding formats and their implementations are desi
 #####----------------#####
 git remote add base https://github.com/base/reth.git
 git fetch --depth=1 base base-v2.5.2.11
-git switch -c fix_base_2.5.2.12 base-v2.5.2.11
+git switch -c fix_base_2.5.2.11 base-v2.5.2.11
 #
 #...
 git apply 1.diff -vvvvv
