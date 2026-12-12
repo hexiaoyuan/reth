@@ -57,7 +57,6 @@ use {
 };
 
 use alloy_network::TransactionBuilder as _;
-use alloy_primitives::U256;
 use reth_evm::{TransactionEnvMut, TxEnvFor};
 use reth_rpc_eth_types::error::api::FromEvmHalt;
 use revm::{context::Block, context_interface::{Cfg, Transaction}};
@@ -952,11 +951,7 @@ where
     }
     fn _estimate_gas_with2(
         eth_api: Eth,
-        mut db: State<
-            reth_revm::database::StateProviderDatabase<
-                reth_rpc_eth_types::cache::db::StateProviderTraitObjWrapper,
-            >,
-        >,
+        mut db: reth_rpc_eth_types::cache::db::StateCacheDb,
         mut evm_env: EvmEnvFor<Eth::Evm>,
         mut request: RpcTxReq<Eth::NetworkTypes>,
         state_override: Option<alloy_rpc_types_eth::state::StateOverride>,
@@ -1031,7 +1026,7 @@ where
         {
             match db.database.0 .0.basic_account(&to) {
                 Ok(Some(account)) => {
-                    account.bytecode_hash.is_none() || account.bytecode_hash == Some(KECCAK_EMPTY)
+                    account.bytecode_hash.is_none() || account.bytecode_hash == Some(alloy_consensus::constants::KECCAK_EMPTY)
                 }
                 _ => true,
             }
