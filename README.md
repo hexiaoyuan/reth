@@ -145,3 +145,25 @@ The `NippyJar` and `Compact` encoding formats and their implementations are desi
 
 [book]: https://reth.rs/
 [tg-url]: https://t.me/paradigm_reth
+
+
+## my-fork
+
+```
+#####----------------#####
+git remote add op https://github.com/ethereum-optimism/reth.git
+#git fetch --depth=1 op da2e2c8ce84762f04788860d4c55ef1b5a13071a
+git fetch op/op-v2.8.1
+git switch -c fix_op_2.8.1 op/op-v2.8.1
+#
+#
+#...
+git apply 1.diff -vvvvv
+#...
+#git diff op/op-v2.8.1 > 1.diff
+#...
+make build
+#...
+git push --set-upstream origin fix_op_2.8.1
+#...
+```

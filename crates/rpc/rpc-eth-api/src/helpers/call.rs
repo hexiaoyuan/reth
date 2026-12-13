@@ -890,7 +890,10 @@ pub trait Call:
             if global_gas_cap != 0 && global_gas_cap < requested_gas {
                 // Callers routinely send gas limits above the cap, so this is not worth a warning.
                 // Log only the limits: the request carries caller calldata and addresses.
-                debug!(target: "rpc::eth::call", requested_gas, global_gas_cap, "Capping gas limit to global gas cap");
+                //debug!(target: "rpc::eth::call", requested_gas, global_gas_cap, "Capping gas limit to global gas cap"); // 这个log `?request` 太大了,精简一下 -- pt01
+                let from = request.as_ref().from();
+                let to = request.as_ref().to();
+                debug!(target: "rpc::eth::call", ?from, ?to, requested_gas, global_gas_cap, "Capping gas limit to global gas cap");
                 request.as_mut().set_gas_limit(global_gas_cap);
             }
         } else {
