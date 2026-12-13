@@ -1024,11 +1024,12 @@ where
         let is_basic_transfer = if tx_env.input().is_empty()
             && let alloy_primitives::TxKind::Call(to) = tx_env.kind()
         {
-            match db.database.0 .0.basic_account(&to) {
-                Ok(Some(account)) => {
-                    account.bytecode_hash.is_none() || account.bytecode_hash == Some(alloy_consensus::constants::KECCAK_EMPTY)
-                }
-                _ => true,
+            // Fetch the account through `Database::basic` so the state overrides applied above
+            // are visible.
+            match db.basic(to) {
+                Ok(Some(account)) => account.is_empty_code_hash(),
+                Ok(None) => true,
+                Err(_) => false,
             }
         } else {
             false
